@@ -323,7 +323,7 @@ mod tests {
             script_mod(vm);
         });
         let outer = cx.alloc_splash_vm_with_network(false);
-        let root = cx.with_script_vm_id_trusted(outer, |vm| {
+        let root = cx.with_script_vm_id(outer, |vm| {
             super::script_mod(vm);
             let value = script_eval!(vm, {use mod.widgets.* HostedHubCard{}});
             let root = WidgetRef::script_from_value(vm, value);
@@ -381,7 +381,7 @@ mod tests {
             cx.script_ref_vm_id(&source).unwrap()
         });
         let request_id = LiveId::unique();
-        cx.with_script_vm_id_trusted(owner, |vm| {
+        cx.with_script_vm_id(owner, |vm| {
             let value = script_eval!(vm, {mod.net.HttpEvents{on_response: |response| {mod.response_seen = true}}});
             let events = HttpEvents::script_from_value(vm, value);
             vm.cx_mut().script_std_mut().data.http_requests.push(ScriptHttp {id: request_id, events});
@@ -393,7 +393,7 @@ mod tests {
         with_isolate(&mut cx, outer, |cx| {
             root.handle_event(cx, &event, &mut Scope::empty())
         });
-        cx.with_script_vm_id_trusted(owner, |vm| {
+        cx.with_script_vm_id(owner, |vm| {
             assert_eq!(script_eval!(vm, {mod.response_seen}).as_bool(), Some(true));
             assert!(vm.cx_mut().script_std_mut().data.http_requests.is_empty());
         });
@@ -409,7 +409,7 @@ mod tests {
             desktop_style::DesktopStyle::Macos,
             true,
         );
-        cx.with_script_vm_id_trusted(outer, |vm| {
+        cx.with_script_vm_id(outer, |vm| {
             desktop_style::install(vm, style.clone());
             let source = root.script_source();
             root.script_apply(
@@ -432,7 +432,7 @@ mod tests {
     fn shared_runner_restyle_keeps_the_guest_source_owner() {
         let mut cx = Cx::new(Box::new(|_, _| {}));
         let (outer, mut root) = hosted_fixture(&mut cx);
-        cx.with_script_vm_id_trusted(outer, |vm| {
+        cx.with_script_vm_id(outer, |vm| {
             octosense_appstore::cardapp::CARD_MODULE.register(vm);
             let value = script_eval!(vm, {use mod.widgets.* CardAppView{}});
             let inner = WidgetRef::script_from_value(vm, value);
@@ -450,7 +450,7 @@ mod tests {
         let source = card.borrow().unwrap().view.source.clone();
         let owner = cx.script_ref_vm_id(&source);
         assert_ne!(owner, Some(outer));
-        cx.with_script_vm_id_trusted(outer, |vm| {
+        cx.with_script_vm_id(outer, |vm| {
             desktop_style::install(vm, desktop_style::StyleSheet {
                 name: "card-restyle-test".into(),
                 theme: "mod.saved_widgets = mod.widgets\nmod.saved_prelude = mod.prelude.widgets\n0\n".into(),
