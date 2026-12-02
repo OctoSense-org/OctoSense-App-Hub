@@ -33,7 +33,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # Only for the splash adapter: the policy core never touches makepad, so the
 # rules stay testable in milliseconds. Off by default.
-makepad-widgets = { git = "https://github.com/OctoSense-org/makepad.git", rev = "d653bc4493619ab979ccff165cf48c0c63b77d19", optional = true }
+makepad-widgets = { git = "https://github.com/OctoSense-org/makepad.git", rev = "9784060b5d894154a87ca9e05cfc6f2670d03897", optional = true }
 
 [features]
 default = []

@@ -697,7 +697,7 @@ mod card_vocabulary_tests {
         cx.with_vm(makepad_widgets::script_mod);
         cx.with_vm(|vm| cardapp::CARD_MODULE.register(vm));
         let card = cx.alloc_splash_vm_with_network(false);
-        let errors = cx.with_script_vm_id_trusted(card, |vm| {
+        let errors = cx.with_script_vm_id(card, |vm| {
             vm.bx.captured_errors = Some(Vec::new());
             let value = script_eval!(vm, {use mod.prelude.widgets.* DesignSurface{title := Label{text: "Trail Notes"}}});
             let root = WidgetRef::script_from_value(vm, value);

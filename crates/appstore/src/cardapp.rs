@@ -31,12 +31,13 @@ script_mod! {
         }
         // A host service's sheet over the app (services.rs): its own isolate,
         // under no app's policy, where the person types what the app must
-        // never see.
-        sheet := Splash { visible: false width: Fill height: Fill }
+        // never see. It starts hidden (`on_after_apply`): upstream's Splash
+        // takes only its walk from the DSL, so `visible: false` is not set here.
+        sheet := Splash { width: Fill height: Fill }
     }
 }
 
-#[derive(Script, ScriptHook, Widget)]
+#[derive(Script, Widget)]
 pub struct CardAppView {
     #[deref]
     view: View,
@@ -64,6 +65,22 @@ pub struct CardAppView {
     admitted_prompts: bool,
     #[rust]
     app_suspended: bool,
+}
+
+impl ScriptHook for CardAppView {
+    /// The host sheet is hidden from the moment the view exists: upstream's Splash
+    /// takes only its walk from the DSL, so `visible: false` cannot say it there, and
+    /// a sheet left visible until `start` would take the first press or Back.
+    fn on_after_apply(&mut self, _vm: &mut ScriptVm, apply: &Apply, _scope: &mut Scope, _value: ScriptValue) {
+        if !apply.is_new() {
+            return;
+        }
+        if let Some((_, sheet)) = self.view.children.iter().find(|(id, _)| *id == live_id!(sheet)) {
+            if let Some(mut sheet) = sheet.borrow_mut::<Splash>() {
+                sheet.view.visible = false;
+            }
+        }
+    }
 }
 
 impl CardAppView {
