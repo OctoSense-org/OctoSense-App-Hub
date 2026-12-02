@@ -128,7 +128,7 @@ mod tests {
     }
 
     fn call(tool: &str, args: &str) -> ServiceCall {
-        ServiceCall { call_id: "c1".into(), tool: tool.into(), args: args.into() }
+        ServiceCall { call_id: "c1".into(), tool: tool.into(), args: args.into(), caller: None }
     }
 
     fn ids(result: &ToolResult) -> Vec<String> {

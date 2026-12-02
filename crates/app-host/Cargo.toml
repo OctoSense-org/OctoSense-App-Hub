@@ -13,5 +13,5 @@ publish = false
 description = "A one-window host for a Makepad AppModule: the same app crate as a standalone app"
 
 [dependencies]
-makepad-widgets = { git = "https://github.com/OctoSense-org/makepad.git", rev = "9221c691338c2b15219ee7aaec548c053208bb81" }
-makepad-app-module = { git = "https://github.com/OctoSense-org/makepad.git", rev = "9221c691338c2b15219ee7aaec548c053208bb81" }
+makepad-widgets = { git = "https://github.com/OctoSense-org/makepad.git", rev = "9784060b5d894154a87ca9e05cfc6f2670d03897" }
+makepad-app-module = { git = "https://github.com/OctoSense-org/makepad.git", rev = "9784060b5d894154a87ca9e05cfc6f2670d03897" }

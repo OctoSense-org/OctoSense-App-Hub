@@ -370,7 +370,7 @@ mod tests {
     }
     #[test]
     fn initialized_card_dispatches_registered_network_callbacks() {
-        use makepad_platform::makepad_script_std::net::{HttpEvents, ScriptHttp};
+        use makepad_platform::script::std::net::{HttpEvents, ScriptHttp};
         let mut cx = Cx::new(Box::new(|_, _| {}));
         let (outer, root) = hosted_fixture(&mut cx);
         let owner = with_isolate(&mut cx, outer, |cx| {
@@ -405,10 +405,7 @@ mod tests {
         let probe = root.borrow::<HostedHubCard>().unwrap().inner.clone();
         let uid = probe.widget_uid();
         probe.borrow_mut::<CardEventProbe>().unwrap().edits = 7;
-        let style = desktop_style::StyleSheet::load_with_appearance(
-            desktop_style::DesktopStyle::Macos,
-            true,
-        );
+        let style = desktop_style::StyleSheet::load(desktop_style::DesktopStyle::Macos.sheet(true));
         cx.with_script_vm_id(outer, |vm| {
             desktop_style::install(vm, style.clone());
             let source = root.script_source();
@@ -453,6 +450,8 @@ mod tests {
         cx.with_script_vm_id(outer, |vm| {
             desktop_style::install(vm, desktop_style::StyleSheet {
                 name: "card-restyle-test".into(),
+                family: desktop_style::DesktopStyle::Macos,
+                resources: String::new(),
                 theme: "mod.saved_widgets = mod.widgets\nmod.saved_prelude = mod.prelude.widgets\n0\n".into(),
                 widgets: "mod.widgets = {..mod.saved_widgets, ..mod.widgets}\nmod.prelude.widgets = {..mod.saved_prelude, ..mod.prelude.widgets}\n0\n".into(),
                 icons: Vec::new(),
