@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "kind": "studio-flagship-5-admission-candidate",
+  "status": "passed-independent-candidate-review",
+  "candidate": "ymote-studio-flagship-5-20261205",
+  "submission_issue": "https://github.com/OctoSense-org/OctoSense-App-Hub/issues/237",
+  "base_commit": "becbb719b22aefd94537395a27130f482f6d7136",
+  "base_sequence": 16,
+  "proposed_sequence": 17,
+  "published": "2026-12-05",
+  "payload_sha256": "385234e6a6bf5ea8ab74d7f114d4b41da487a58c99f0298e0a6edee73fb9f69d",
+  "apps": [
+    {
+      "app_id": "io.github.ymote.wanderatlas",
+      "title": "WanderAtlas",
+      "version": "0.1.0",
+      "repository": "ymote/octosense-wanderatlas",
+      "tag": "v0.1.0",
+      "commit": "2974acab65c9e9534395cfd990e911a3b0de4843",
+      "run": "47490998123",
+      "pack_sha256": "2930a004e9f3fcdddcfa06849242ebbf213644f42fd802113aba2f8d473db2ab",
+      "bundle_blake3": "e1496d332aea74b906f053ed60f3cad6f5452af15f3225a1b19a0d979e3d2878",
+      "capabilities": [
+        "storage",
+        "net"
+      ],
+      "hosts": [
+        "api.frankfurter.dev"
+      ]
+    },
+    {
+      "app_id": "io.github.ymote.auraflow",
+      "title": "AuraFlow",
+      "version": "0.1.0",
+      "repository": "ymote/octosense-auraflow",
+      "tag": "v0.1.0",
+      "commit": "75c163658999eac5783b10c52e828945ae5bfd01",
+      "run": "47491010364",
+      "pack_sha256": "6bc0e15ccad8ddcd02f4c5c12651e756baf45eea59cae67bac546b162d50c0ac",
+      "bundle_blake3": "3568ba727f5b85e67c7148720d37b87859e2aea7f618da21cfb94fde9dd86a1e",
+      "capabilities": [
+        "storage"
+      ],
+      "hosts": []
+    },
+    {
+      "app_id": "io.github.ymote.skypulse",
+      "title": "SkyPulse",
+      "version": "0.1.0",
+      "repository": "ymote/octosense-skypulse",
+      "tag": "v0.1.0",
+      "commit": "dbe10995fece4fe56e6e50d968dc49de13193ac3",
+      "run": "47491023218",
+      "pack_sha256": "a2c1265d2c1eb356a1664279bffcc70db65034f81391d00efbbd6b8012419b65",
+      "bundle_blake3": "1d4789937afbebc3583c68fd1efe6529856c77117a3634737aaf16e88c844ef9",
+      "capabilities": [
+        "storage",
+        "net"
+      ],
+      "hosts": [
+        "api.open-meteo.com",
+        "geocoding-api.open-meteo.com"
+      ]
+    },
+    {
+      "app_id": "io.github.ymote.parislumiere",
+      "title": "Paris Lumière",
+      "version": "0.1.0",
+      "repository": "ymote/octosense-parislumiere",
+      "tag": "v0.1.0",
+      "commit": "39fecb507d632e27a17f70d5d488f504b677be85",
+      "run": "47491035962",
+      "pack_sha256": "6fbc4f3421f5ee0afb9232a14a442c5b13a1bc09cce838c8a7e6234a1c930db9",
+      "bundle_blake3": "08bf71d5121a1a2766e9c908999d155c1ff01f312a654c2574cc47de16c01d85",
+      "capabilities": [
+        "storage",
+        "net"
+      ],
+      "hosts": [
+        "api.open-meteo.com"
+      ]
+    },
+    {
+      "app_id": "io.github.ymote.pulsewire",
+      "title": "PulseWire",
+      "version": "0.1.0",
+      "repository": "ymote/octosense-pulsewire",
+      "tag": "v0.1.0",
+      "commit": "6399d62752f3a032f9ac3c062927e07cf95237dd",
+      "run": "47491051431",
+      "pack_sha256": "23eae833c10c02df58bb36ab0a95cbe223ce0df17ea3173f8d7242d062698c98",
+      "bundle_blake3": "735a033b13fd96c7983bf645fc39c13262d4520798a82a93e630f465c030e6fe",
+      "capabilities": [
+        "storage",
+        "net",
+        "web"
+      ],
+      "hosts": [
+        "hn.algolia.com"
+      ]
+    }
+  ]
+}
