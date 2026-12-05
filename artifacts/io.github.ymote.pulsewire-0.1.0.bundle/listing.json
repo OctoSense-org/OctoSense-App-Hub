@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "subtitle": "Live tech & AI news wire, topic channels, briefings, and bookmarks",
+  "description": "Stay ahead of engineering, AI, Rust, and systems breakthroughs without clutter. PulseWire fetches live front-page and topic-filtered stories from Hacker News via hn.algolia.com, presents a scannable editorial briefing view with direct links to original sources, supports instant keyword search, and saves your reading list locally on your device with offline fallback.",
+  "category": "news",
+  "keywords": [
+    "tech-news",
+    "hacker-news",
+    "ai",
+    "rust",
+    "engineering",
+    "reader"
+  ],
+  "screenshots": [
+    "screenshots/01-feed.png",
+    "screenshots/02-briefing.png"
+  ],
+  "icon": "assets/icon.svg",
+  "platforms": [
+    "macos"
+  ],
+  "publisher": {
+    "name": "ymote",
+    "support": "https://github.com/ymote/octosense-pulsewire/issues",
+    "privacy_policy_url": "https://github.com/ymote/octosense-pulsewire/blob/main/PRIVACY.md"
+  },
+  "release_notes": "0.1.0: Initial release featuring live Hacker News Algolia wire, topic channels (Top, AI, Rust, Hardware), instant search, reader briefings, and persistent local bookmarks.",
+  "age_rating": "all",
+  "license": "Apache-2.0"
+}
