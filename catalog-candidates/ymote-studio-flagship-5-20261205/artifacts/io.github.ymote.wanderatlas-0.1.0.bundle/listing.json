@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "subtitle": "Calm trip itineraries, packing progress, and live currency",
+  "description": "Plan multi-day trips with clarity. WanderAtlas organizes your daily itinerary, tracks packing progress with a live completion ring, and converts travel currencies using live European Central Bank exchange rates from api.frankfurter.dev with offline fallback. Switch between curated trips or customize stops and packing items; everything stays stored locally on your device with no account required.",
+  "category": "travel",
+  "keywords": [
+    "travel",
+    "itinerary",
+    "packing",
+    "currency",
+    "trip-planner",
+    "vacation"
+  ],
+  "screenshots": [
+    "screenshots/01-overview.png",
+    "screenshots/02-packing.png"
+  ],
+  "icon": "assets/icon.svg",
+  "platforms": [
+    "macos"
+  ],
+  "publisher": {
+    "name": "ymote",
+    "support": "https://github.com/ymote/octosense-wanderatlas/issues",
+    "privacy_policy_url": "https://github.com/ymote/octosense-wanderatlas/blob/main/PRIVACY.md"
+  },
+  "release_notes": "0.1.0: Initial release featuring multi-trip planner, interactive daily itinerary, packing progress ring, local persistence, and live Frankfurter FX conversion.",
+  "age_rating": "all",
+  "license": "Apache-2.0"
+}
