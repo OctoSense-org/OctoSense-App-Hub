@@ -1,0 +1,147 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "io.github.ymote.parislumiere",
+    "version": "0.1.0",
+    "name": "Paris Lumiere",
+    "integrity": {
+      "bundle_blake3": "08bf71d5121a1a2766e9c908999d155c1ff01f312a654c2574cc47de16c01d85",
+      "signature": null,
+      "github": {
+        "repository": "ymote/octosense-parislumiere",
+        "repository_id": "1484392480",
+        "owner_id": "151983",
+        "workflow": ".github/workflows/publish-app.yml",
+        "tag": "v0.1.0",
+        "commit": "39fecb507d632e27a17f70d5d488f504b677be85",
+        "attestation": {
+          "dsseEnvelope": {
+            "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoib2N0b3NlbnNlLWFwcC1tYW5pZmVzdC5qc29uIiwiZGlnZXN0Ijp7InNoYTI1NiI6IjM0NmI1NmQ3Y2MwNzNjZmY0NzYzOTZlMWIyNGYwODc4MjU3ZDZkYTdjY2Q0Njk2YjA4YjVlOGIxMjA0M2JlYWYifX1dLCJwcmVkaWNhdGVUeXBlIjoiaHR0cHM6Ly9zbHNhLmRldi9wcm92ZW5hbmNlL3YxIiwicHJlZGljYXRlIjp7ImJ1aWxkRGVmaW5pdGlvbiI6eyJidWlsZFR5cGUiOiJodHRwczovL2FjdGlvbnMuZ2l0aHViLmlvL2J1aWxkdHlwZXMvd29ya2Zsb3cvdjEiLCJleHRlcm5hbFBhcmFtZXRlcnMiOnsid29ya2Zsb3ciOnsicmVmIjoicmVmcy90YWdzL3YwLjEuMCIsInJlcG9zaXRvcnkiOiJodHRwczovL2dpdGh1Yi5jb20veW1vdGUvb2N0b3NlbnNlLXBhcmlzbHVtaWVyZSIsInBhdGgiOiIuZ2l0aHViL3dvcmtmbG93cy9wdWJsaXNoLWFwcC55bWwifX0sImludGVybmFsUGFyYW1ldGVycyI6eyJnaXRodWIiOnsiZXZlbnRfbmFtZSI6InB1c2giLCJyZXBvc2l0b3J5X2lkIjoiMTQ4NDM5MjQ4MCIsInJlcG9zaXRvcnlfb3duZXJfaWQiOiIxNTE5ODMiLCJydW5uZXJfZW52aXJvbm1lbnQiOiJnaXRodWItaG9zdGVkIn19LCJyZXNvbHZlZERlcGVuZGVuY2llcyI6W3sidXJpIjoiZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS95bW90ZS9vY3Rvc2Vuc2UtcGFyaXNsdW1pZXJlQHJlZnMvdGFncy92MC4xLjAiLCJkaWdlc3QiOnsiZ2l0Q29tbWl0IjoiMzlmZWNiNTA3ZDYzMmUyN2ExN2Y3MGQ1ZDQ4OGY1MDRiNjc3YmU4NSJ9fV19LCJydW5EZXRhaWxzIjp7ImJ1aWxkZXIiOnsiaWQiOiJodHRwczovL2dpdGh1Yi5jb20veW1vdGUvb2N0b3NlbnNlLXBhcmlzbHVtaWVyZS8uZ2l0aHViL3dvcmtmbG93cy9wdWJsaXNoLWFwcC55bWxAcmVmcy90YWdzL3YwLjEuMCJ9LCJtZXRhZGF0YSI6eyJpbnZvY2F0aW9uSWQiOiJodHRwczovL2dpdGh1Yi5jb20veW1vdGUvb2N0b3NlbnNlLXBhcmlzbHVtaWVyZS9hY3Rpb25zL3J1bnMvNDc0OTEwMzU5NjIvYXR0ZW1wdHMvMSJ9fX19",
+            "payloadType": "application/vnd.in-toto+json",
+            "signatures": [
+              {
+                "sig": "MEQCIGWcHK5okmKhN5+1yJJGQTaZAcW2a+1RJxJ94YGggj84AiB06fJQKKrWWIQHbJg4pDqXWnAZdVK6zpa7ioSIVQswWA=="
+              }
+            ]
+          },
+          "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "verificationMaterial": {
+            "certificate": {
+              "rawBytes": "MIIHOzCCBsGgAwIBAgIUPv9o+JOKJJOkBzG3LIliWVse7jowCgYIKoZIzj0EAwMwNzEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MR4wHAYDVQQDExVzaWdzdG9yZS1pbnRlcm1lZGlhdGUwHhcNMjYxMjA1MDY1MzIxWhcNMjYxMjA1MDcwMzIxWjAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYn0+naczjL0zuR69fl3+p5H7Gaco/NpGlN5cKksgaAoXP4McUuXmZRi0WOLUPKGebZmUYE7BV0+u3kzmS4Kf26OCBeAwggXcMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAzAfBgNVHSMEGDAWgBTf0+nPViQRlvmo2OkoVaLGLhhkPzBwBgNVHREBAf8EZjBkhmJodHRwczovL2dpdGh1Yi5jb20veW1vdGUvb2N0b3NlbnNlLXBhcmlzbHVtaWVyZS8uZ2l0aHViL3dvcmtmbG93cy9wdWJsaXNoLWFwcC55bWxAcmVmcy90YWdzL3YwLjEuMDA5BgorBgEEAYO/MAEBBCtodHRwczovL3Rva2VuLmFjdGlvbnMuZ2l0aHVidXNlcmNvbnRlbnQuY29tMBIGCisGAQQBg78wAQIEBHB1c2gwNgYKKwYBBAGDvzABAwQoMzlmZWNiNTA3ZDYzMmUyN2ExN2Y3MGQ1ZDQ4OGY1MDRiNjc3YmU4NTAjBgorBgEEAYO/MAEEBBVQdWJsaXNoIE9jdG9TZW5zZSBhcHAwKgYKKwYBBAGDvzABBQQceW1vdGUvb2N0b3NlbnNlLXBhcmlzbHVtaWVyZTAeBgorBgEEAYO/MAEGBBByZWZzL3RhZ3MvdjAuMS4wMDsGCisGAQQBg78wAQgELQwraHR0cHM6Ly90b2tlbi5hY3Rpb25zLmdpdGh1YnVzZXJjb250ZW50LmNvbTByBgorBgEEAYO/MAEJBGQMYmh0dHBzOi8vZ2l0aHViLmNvbS95bW90ZS9vY3Rvc2Vuc2UtcGFyaXNsdW1pZXJlLy5naXRodWIvd29ya2Zsb3dzL3B1Ymxpc2gtYXBwLnltbEByZWZzL3RhZ3MvdjAuMS4wMDgGCisGAQQBg78wAQoEKgwoMzlmZWNiNTA3ZDYzMmUyN2ExN2Y3MGQ1ZDQ4OGY1MDRiNjc3YmU4NTAdBgorBgEEAYO/MAELBA8MDWdpdGh1Yi1ob3N0ZWQwPwYKKwYBBAGDvzABDAQxDC9odHRwczovL2dpdGh1Yi5jb20veW1vdGUvb2N0b3NlbnNlLXBhcmlzbHVtaWVyZTA4BgorBgEEAYO/MAENBCoMKDM5ZmVjYjUwN2Q2MzJlMjdhMTdmNzBkNWQ0ODhmNTA0YjY3N2JlODUwIAYKKwYBBAGDvzABDgQSDBByZWZzL3RhZ3MvdjAuMS4wMBoGCisGAQQBg78wAQ8EDAwKMTQ4NDM5MjQ4MDAoBgorBgEEAYO/MAEQBBoMGGh0dHBzOi8vZ2l0aHViLmNvbS95bW90ZTAWBgorBgEEAYO/MAERBAgMBjE1MTk4MzByBgorBgEEAYO/MAESBGQMYmh0dHBzOi8vZ2l0aHViLmNvbS95bW90ZS9vY3Rvc2Vuc2UtcGFyaXNsdW1pZXJlLy5naXRodWIvd29ya2Zsb3dzL3B1Ymxpc2gtYXBwLnltbEByZWZzL3RhZ3MvdjAuMS4wMDgGCisGAQQBg78wARMEKgwoMzlmZWNiNTA3ZDYzMmUyN2ExN2Y3MGQ1ZDQ4OGY1MDRiNjc3YmU4NTAUBgorBgEEAYO/MAEUBAYMBHB1c2gwYwYKKwYBBAGDvzABFQRVDFNodHRwczovL2dpdGh1Yi5jb20veW1vdGUvb2N0b3NlbnNlLXBhcmlzbHVtaWVyZS9hY3Rpb25zL3J1bnMvNDc0OTEwMzU5NjIvYXR0ZW1wdHMvMTAWBgorBgEEAYO/MAEWBAgMBnB1YmxpYzBYBgorBgEEAYO/MAEYBEoMSHJlcG86eW1vdGVAMTUxOTgzL29jdG9zZW5zZS1wYXJpc2x1bWllcmVAMTQ4NDM5MjQ4MDpyZWY6cmVmcy90YWdzL3YwLjEuMDCBiQYKKwYBBAHWeQIEAgR7BHkAdwB1AN09MGrGxxEyYxkeHJlnNwKiSl643jyt/4eKcoAvKe6OAAABokT6kksAAAQDAEYwRAIgVl0gIED7K4bW50koqZhCSyeY6YCakQj9xtZxLbVUAkECIH7mdmnsnQNU/LxKy43aUA7eGtxuDjIGAE8F9+6+pN8iMAoGCCqGSM49BAMDA2gAMGUCMBa9byTpgG4Jj4FXoxdUW6FdmJzdGEFd9gGY9Nf6FbkHBGYFsP1RU7JcBPGbgZejzQIxANQXw6ADeLJ/OOMKnuOWw2O2k2ID7gTm4OJ5NUR7RM+4UjnNmpFKShhCg573qecQSw=="
+            },
+            "timestampVerificationData": {},
+            "tlogEntries": [
+              {
+                "canonicalizedBody": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiZHNzZSIsInNwZWMiOnsiZW52ZWxvcGVIYXNoIjp7ImFsZ29yaXRobSI6InNoYTI1NiIsInZhbHVlIjoiZmU3YjI5Y2EyM2UzMzc4YzRiNTA0ZGQ3NjdhODVlYmU5NzE4ZWY1ZjU1YTdhYWJjMGIwNGZjMDUyZThkODFkOCJ9LCJwYXlsb2FkSGFzaCI6eyJhbGdvcml0aG0iOiJzaGEyNTYiLCJ2YWx1ZSI6ImE0MTFkOTAxMmQ3ODU0ZjRhNWIwNjYzM2M2NmEyOTE0YjFkZjI3ODdhMmJhNTNhNGEzNDI2NTQxZDY0YzdiNWUifSwic2lnbmF0dXJlcyI6W3sic2lnbmF0dXJlIjoiTUVRQ0lHV2NISzVva21LaE41KzF5SkpHUVRhWkFjVzJhKzFSSnhKOTRZR2dnajg0QWlCMDZmSlFLS3JXV0lRSGJKZzRwRHFYV25BWmRWSzZ6cGE3aW9TSVZRc3dXQT09IiwidmVyaWZpZXIiOiJMUzB0TFMxQ1JVZEpUaUJEUlZKVVNVWkpRMEZVUlMwdExTMHRDazFKU1VoUGVrTkRRbk5IWjBGM1NVSkJaMGxWVUhZNWJ5dEtUMHRLU2s5clFucEhNMHhKYkdsWFZuTmxOMnB2ZDBObldVbExiMXBKZW1vd1JVRjNUWGNLVG5wRlZrMUNUVWRCTVZWRlEyaE5UV015Ykc1ak0xSjJZMjFWZFZwSFZqSk5ValIzU0VGWlJGWlJVVVJGZUZaNllWZGtlbVJIT1hsYVV6RndZbTVTYkFwamJURnNXa2RzYUdSSFZYZElhR05PVFdwWmVFMXFRVEZOUkZreFRYcEplRmRvWTA1TmFsbDRUV3BCTVUxRVkzZE5la2w0VjJwQlFVMUdhM2RGZDFsSUNrdHZXa2w2YWpCRFFWRlpTVXR2V2tsNmFqQkVRVkZqUkZGblFVVlpiakFyYm1GamVtcE1NSHAxVWpZNVptd3pLM0ExU0RkSFlXTnZMMDV3UjJ4T05XTUtTMnR6WjJGQmIxaFFORTFqVlhWWWJWcFNhVEJYVDB4VlVFdEhaV0phYlZWWlJUZENWakFyZFROcmVtMVRORXRtTWpaUFEwSmxRWGRuWjFoalRVRTBSd3BCTVZWa1JIZEZRaTkzVVVWQmQwbElaMFJCVkVKblRsWklVMVZGUkVSQlMwSm5aM0pDWjBWR1FsRmpSRUY2UVdaQ1owNVdTRk5OUlVkRVFWZG5RbFJtQ2pBcmJsQldhVkZTYkhadGJ6SlBhMjlXWVV4SFRHaG9hMUI2UW5kQ1owNVdTRkpGUWtGbU9FVmFha0pyYUcxS2IyUklVbmRqZW05MlRESmtjR1JIYURFS1dXazFhbUl5TUhabFZ6RjJaRWRWZG1JeVRqQmlNMDVzWW01T2JFeFlRbWhqYld4NllraFdkR0ZYVm5sYVV6aDFXakpzTUdGSVZtbE1NMlIyWTIxMGJRcGlSemt6WTNrNWQyUlhTbk5oV0U1dlRGZEdkMk5ETlRWaVYzaEJZMjFXYldONU9UQlpWMlI2VEROWmQweHFSWFZOUkVFMVFtZHZja0puUlVWQldVOHZDazFCUlVKQ1EzUnZaRWhTZDJONmIzWk1NMUoyWVRKV2RVeHRSbXBrUjJ4MlltNU5kVm95YkRCaFNGWnBaRmhPYkdOdFRuWmlibEpzWW01UmRWa3lPWFFLVFVKSlIwTnBjMGRCVVZGQ1p6YzRkMEZSU1VWQ1NFSXhZekpuZDA1bldVdExkMWxDUWtGSFJIWjZRVUpCZDFGdlRYcHNiVnBYVG1sT1ZFRXpXa1JaZWdwTmJWVjVUakpGZUU0eVdUTk5SMUV4V2tSUk5FOUhXVEZOUkZKcFRtcGpNMWx0VlRST1ZFRnFRbWR2Y2tKblJVVkJXVTh2VFVGRlJVSkNWbEZrVjBwekNtRllUbTlKUlRscVpFYzVWRnBYTlhwYVUwSm9ZMGhCZDB0bldVdExkMWxDUWtGSFJIWjZRVUpDVVZGalpWY3hkbVJIVlhaaU1rNHdZak5PYkdKdVRtd0tURmhDYUdOdGJIcGlTRlowWVZkV2VWcFVRV1ZDWjI5eVFtZEZSVUZaVHk5TlFVVkhRa0pDZVZwWFducE1NMUpvV2pOTmRtUnFRWFZOVXpSM1RVUnpSd3BEYVhOSFFWRlJRbWMzT0hkQlVXZEZURkYzY21GSVVqQmpTRTAyVEhrNU1HSXlkR3hpYVRWb1dUTlNjR0l5TlhwTWJXUndaRWRvTVZsdVZucGFXRXBxQ21JeU5UQmFWelV3VEcxT2RtSlVRbmxDWjI5eVFtZEZSVUZaVHk5TlFVVktRa2RSVFZsdGFEQmtTRUo2VDJrNGRsb3liREJoU0ZacFRHMU9kbUpUT1RVS1lsYzVNRnBUT1haWk0xSjJZekpXZFdNeVZYUmpSMFo1WVZoT2MyUlhNWEJhV0Vwc1RIazFibUZZVW05a1YwbDJaREk1ZVdFeVduTmlNMlI2VEROQ01RcFpiWGh3WXpKbmRGbFlRbmRNYm14MFlrVkNlVnBYV25wTU0xSm9Xak5OZG1ScVFYVk5VelIzVFVSblIwTnBjMGRCVVZGQ1p6YzRkMEZSYjBWTFozZHZDazE2YkcxYVYwNXBUbFJCTTFwRVdYcE5iVlY1VGpKRmVFNHlXVE5OUjFFeFdrUlJORTlIV1RGTlJGSnBUbXBqTTFsdFZUUk9WRUZrUW1kdmNrSm5SVVVLUVZsUEwwMUJSVXhDUVRoTlJGZGtjR1JIYURGWmFURnZZak5PTUZwWFVYZFFkMWxMUzNkWlFrSkJSMFIyZWtGQ1JFRlJlRVJET1c5a1NGSjNZM3B2ZGdwTU1tUndaRWRvTVZscE5XcGlNakIyWlZjeGRtUkhWWFppTWs0d1lqTk9iR0p1VG14TVdFSm9ZMjFzZW1KSVZuUmhWMVo1V2xSQk5FSm5iM0pDWjBWRkNrRlpUeTlOUVVWT1FrTnZUVXRFVFRWYWJWWnFXV3BWZDA0eVVUSk5la3BzVFdwa2FFMVVaRzFPZWtKclRsZFJNRTlFYUcxT1ZFRXdXV3BaTTA0eVNtd0tUMFJWZDBsQldVdExkMWxDUWtGSFJIWjZRVUpFWjFGVFJFSkNlVnBYV25wTU0xSm9Xak5OZG1ScVFYVk5VelIzVFVKdlIwTnBjMGRCVVZGQ1p6YzRkd3BCVVRoRlJFRjNTMDFVVVRST1JFMDFUV3BSTkUxRVFXOUNaMjl5UW1kRlJVRlpUeTlOUVVWUlFrSnZUVWRIYURCa1NFSjZUMms0ZGxveWJEQmhTRlpwQ2t4dFRuWmlVemsxWWxjNU1GcFVRVmRDWjI5eVFtZEZSVUZaVHk5TlFVVlNRa0ZuVFVKcVJURk5WR3MwVFhwQ2VVSm5iM0pDWjBWRlFWbFBMMDFCUlZNS1FrZFJUVmx0YURCa1NFSjZUMms0ZGxveWJEQmhTRlpwVEcxT2RtSlRPVFZpVnprd1dsTTVkbGt6VW5aak1sWjFZekpWZEdOSFJubGhXRTV6WkZjeGNBcGFXRXBzVEhrMWJtRllVbTlrVjBsMlpESTVlV0V5V25OaU0yUjZURE5DTVZsdGVIQmpNbWQwV1ZoQ2QweHViSFJpUlVKNVdsZGFla3d6VW1oYU0wMTJDbVJxUVhWTlV6UjNUVVJuUjBOcGMwZEJVVkZDWnpjNGQwRlNUVVZMWjNkdlRYcHNiVnBYVG1sT1ZFRXpXa1JaZWsxdFZYbE9Na1Y0VGpKWk0wMUhVVEVLV2tSUk5FOUhXVEZOUkZKcFRtcGpNMWx0VlRST1ZFRlZRbWR2Y2tKblJVVkJXVTh2VFVGRlZVSkJXVTFDU0VJeFl6Sm5kMWwzV1V0TGQxbENRa0ZIUkFwMmVrRkNSbEZTVmtSR1RtOWtTRkozWTNwdmRrd3laSEJrUjJneFdXazFhbUl5TUhabFZ6RjJaRWRWZG1JeVRqQmlNMDVzWW01T2JFeFlRbWhqYld4NkNtSklWblJoVjFaNVdsTTVhRmt6VW5CaU1qVjZURE5LTVdKdVRYWk9SR013VDFSRmQwMTZWVFZPYWtsMldWaFNNRnBYTVhka1NFMTJUVlJCVjBKbmIzSUtRbWRGUlVGWlR5OU5RVVZYUWtGblRVSnVRakZaYlhod1dYcENXVUpuYjNKQ1owVkZRVmxQTDAxQlJWbENSVzlOVTBoS2JHTkhPRFpsVnpGMlpFZFdRUXBOVkZWNFQxUm5la3d5T1dwa1J6bDZXbGMxZWxwVE1YZFpXRXB3WXpKNE1XSlhiR3hqYlZaQlRWUlJORTVFVFRWTmFsRTBUVVJ3ZVZwWFdUWmpiVlp0Q21ONU9UQlpWMlI2VEROWmQweHFSWFZOUkVOQ2FWRlpTMHQzV1VKQ1FVaFhaVkZKUlVGblVqZENTR3RCWkhkQ01VRk9NRGxOUjNKSGVIaEZlVmw0YTJVS1NFcHNiazUzUzJsVGJEWTBNMnA1ZEM4MFpVdGpiMEYyUzJVMlQwRkJRVUp2YTFRMmEydHpRVUZCVVVSQlJWbDNVa0ZKWjFac01HZEpSVVEzU3pSaVZ3bzFNR3R2Y1Zwb1ExTjVaVmsyV1VOaGExRnFPWGgwV25oTVlsWlZRV3RGUTBsSU4yMWtiVzV6YmxGT1ZTOU1lRXQ1TkROaFZVRTNaVWQwZUhWRWFrbEhDa0ZGT0VZNUt6WXJjRTQ0YVUxQmIwZERRM0ZIVTAwME9VSkJUVVJCTW1kQlRVZFZRMDFDWVRsaWVWUndaMGMwU21vMFJsaHZlR1JWVnpaR1pHMUtlbVFLUjBWR1pEbG5SMWs1VG1ZMlJtSnJTRUpIV1VaelVERlNWVGRLWTBKUVIySm5XbVZxZWxGSmVFRk9VVmgzTmtGRVpVeEtMMDlQVFV0dWRVOVhkekpQTWdwck1rbEVOMmRVYlRSUFNqVk9WVkkzVWswck5GVnFiazV0Y0VaTFUyaG9RMmMxTnpOeFpXTlJVM2M5UFFvdExTMHRMVVZPUkNCRFJWSlVTVVpKUTBGVVJTMHRMUzB0Q2c9PSJ9XX19",
+                "inclusionPromise": {
+                  "signedEntryTimestamp": "MEYCIQCp5ZPkyxiadY1AL1xdWpLIeSaYGsEDiK/aRO7fBUxPpwIhANo7THehpIoBHnsy+m2UBca6+kUL+zFHQaY9E+AmCn6v"
+                },
+                "inclusionProof": {
+                  "checkpoint": {
+                    "envelope": "rekor.sigstore.dev - 1193050959916656506\n4145280154\nNQwJ1wzFEK0DjzQF68renDP7p0/LDPt65EPzTPg7xhc=\n\n— rekor.sigstore.dev wNI9ajBEAiBCfcwmnkafMoUe3DSy/XaN97nHbjUZHGQ9CH37fmRcwAIgV27xR9e5dkOsIVSs3fwaAKNyhXPh33GjjBvddl39cuY=\n"
+                  },
+                  "hashes": [
+                    "cNeXb73wRkZockzU7TuPa5pUlicd+AzAkzizQL3xDlM=",
+                    "HgG9kS/ZB29DvCzMkUz//O/houJ8tDRF258ZM+6nP0w=",
+                    "kW3P2stpGjgqJBjAaLHYIZ0CTk0RD3Ot6CMP65sQkTA=",
+                    "t8UGowlitu7sJJ8cjtOvYzkcNUH+0KtYYKZYVMOYKDk=",
+                    "i1aeoq7wNNdoVSI30RcckrHMt8+cI3UReBmsvEs7xoU=",
+                    "1Q/2rNBbtjvcPvygR9FNjdFLBJOtxQ+FawXkOHGh2RQ=",
+                    "7/0/CD+ao5bfL1UJoJp2w/GY6GSrZ2mkAI4B1BDfu/s=",
+                    "PKgMwzdsQhWOzjj/+QwHhDpQ9oGEfCPOm2xJzp/qXzc=",
+                    "IXFvPyKqqo6OkQFjtgnuAxpOSNnoVtDWvYZmjWvVFHg=",
+                    "6v9lCS23G21XaTRx7qGxboQ1nJvqCzolX9n+0pB/rLA=",
+                    "fMd1JVnQ4cg5lWl+cmd+8ei3oD4O8S6ohN6knc61bNg=",
+                    "mTSLnVsoSMNTPDk+zKaoEVkSTKoeloAQyxnwOFULJPU=",
+                    "wRE0eogeWNKesnuYzjeMjN/4wxF80Xiqxf92jsuwVTY=",
+                    "6HyMAs2JY+VeNTCHO8TYb3JzYWlOF2JHWECsWo557AM=",
+                    "tcTf9WkybYtRKnVTOFA4o8iCJfahZEg93ZmVdQHQEvY=",
+                    "xduSHs5PUbAm61GC7xkxZwi+qAxfnkCz3AczA1NsxT4=",
+                    "dPVUgsZ63CnVNIKEYIvFaPnDRf7T99m/S8kwoh8cX0c=",
+                    "yznKUifjcNgdsio4X7Umz1O2L3z0M+cVcIDsnwwhJ/c=",
+                    "k0+Z1T6dI0Tgluh54oO/hnxtuoW22MqFIjVTPYeUJGU=",
+                    "1DaDKzrCNNBhmSdY5vFjz+NpAmxmYfYEgBCdPLrMP1A=",
+                    "xH/DCseLHr9eKoYT8qsORZK7zVdEGYWHuVtsVrD95wY="
+                  ],
+                  "logIndex": "4145280146",
+                  "rootHash": "NQwJ1wzFEK0DjzQF68renDP7p0/LDPt65EPzTPg7xhc=",
+                  "treeSize": "4145280154"
+                },
+                "integratedTime": "1796453602",
+                "kindVersion": {
+                  "kind": "dsse",
+                  "version": "0.0.1"
+                },
+                "logId": {
+                  "keyId": "wNI9atQGlz+VWfO6LRygH4QUfY/8W4RFwiT5i5WRgB0="
+                },
+                "logIndex": "4267184408"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "capabilities": [
+      "storage",
+      "net"
+    ],
+    "network": {
+      "hosts": [
+        "api.open-meteo.com"
+      ]
+    },
+    "storage": {
+      "max_bytes": 4194304
+    },
+    "compute": {
+      "instruction_budget": null,
+      "memory_bytes": null
+    },
+    "agent": null,
+    "requires": [
+      "publisher-github-v1"
+    ]
+  },
+  "listing": {
+    "schema": 1,
+    "subtitle": "Curated Paris neighborhoods, golden-hour walks, dining, and phrases",
+    "description": "Explore Paris like a local with an editorial guide built for calm discovery. Paris Lumiere features curated gems across Le Marais, Saint-Germain, Montmartre, Canal Saint-Martin, and the Latin Quarter, live Paris weather from api.open-meteo.com, checkable golden-hour walking itineraries, essential French café phrases with phonetic guides, and persistent local bookmarks.",
+    "category": "travel",
+    "keywords": [
+      "paris",
+      "travel-guide",
+      "france",
+      "walking-tour",
+      "cafes",
+      "museums"
+    ],
+    "screenshots": [
+      "screenshots/01-explore.png",
+      "screenshots/02-walks.png"
+    ],
+    "icon": "assets/icon.svg",
+    "platforms": [
+      "macos"
+    ],
+    "publisher": {
+      "name": "ymote",
+      "support": "https://github.com/ymote/octosense-parislumiere/issues",
+      "privacy_policy_url": "https://github.com/ymote/octosense-parislumiere/blob/main/PRIVACY.md"
+    },
+    "release_notes": "0.1.0: Initial release featuring curated Paris districts, live Paris weather badge, checkable walking tours, French café phrasebook, and local saved spots.",
+    "age_rating": "all",
+    "license": "Apache-2.0"
+  },
+  "artifact": "artifacts/io.github.ymote.parislumiere-0.1.0.bundle",
+  "publisher": "github:1484392480",
+  "publisher_key": "",
+  "source": {
+    "repository": "https://github.com/ymote/octosense-parislumiere",
+    "commit": "39fecb507d632e27a17f70d5d488f504b677be85"
+  },
+  "status": {
+    "state": "offered"
+  },
+  "admitted": "2026-12-05"
+}

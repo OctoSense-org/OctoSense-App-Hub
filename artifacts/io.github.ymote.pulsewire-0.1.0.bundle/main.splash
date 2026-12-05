@@ -1,0 +1,489 @@
+// PulseWire — Flagship Live Tech News & AI Intelligence Reader for OctoSense
+// Powered by live Hacker News Algolia HTTPS API with instant search & bookmarks.
+
+let topic = "Top"
+let loading = false
+let source_badge = "Cached Wire"
+let selected_idx = -1
+let search_query = ""
+let saved_ids = []
+
+let stories = [
+    {
+        id: "seed-1",
+        title: "Open-Weight Reasoning Models Hit 120 tok/s on Edge Silicon",
+        url: "https://news.ycombinator.com",
+        domain: "news.ycombinator.com",
+        points: 482,
+        comments: 142,
+        author: "systems_dev",
+        tag: "AI & Systems",
+        created: "2026-12-05"
+    },
+    {
+        id: "seed-2",
+        title: "Rust 1.97 Stabilizes Faster Incremental WebAssembly Component Builds",
+        url: "https://blog.rust-lang.org",
+        domain: "blog.rust-lang.org",
+        points: 318,
+        comments: 94,
+        author: "rustacean",
+        tag: "Systems & Rust",
+        created: "2026-12-05"
+    },
+    {
+        id: "seed-3",
+        title: "Inside Modern Mobile GPU Shader Compilers and Tile Memory",
+        url: "https://chipsandcheese.com",
+        domain: "chipsandcheese.com",
+        points: 245,
+        comments: 67,
+        author: "gpu_arch",
+        tag: "Hardware",
+        created: "2026-12-05"
+    },
+    {
+        id: "seed-4",
+        title: "Local-First Sync Engines Without Cloud Lock-In",
+        url: "https://www.inkandswitch.com",
+        domain: "inkandswitch.com",
+        points: 190,
+        comments: 51,
+        author: "localfirst",
+        tag: "Architecture",
+        created: "2026-12-05"
+    },
+    {
+        id: "seed-5",
+        title: "Zero-Copy IPC Design for Real-Time Audio Pipelines",
+        url: "https://lwn.net",
+        domain: "lwn.net",
+        points: 164,
+        comments: 43,
+        author: "kernel_eng",
+        tag: "Systems & Rust",
+        created: "2026-12-05"
+    }
+]
+
+let saved_stories = []
+
+fn extract_domain(url){
+    if url == nil || url == "" { return "news.ycombinator.com" }
+    let s = url
+    let p1 = s.strip_prefix("https://")
+    if p1 != nil { s = p1 }
+    let p2 = s.strip_prefix("www.")
+    if p2 != nil { s = p2 }
+    let parts = s.split("/")
+    if parts.len() > 0 && parts[0] != "" { return parts[0] }
+    "news.ycombinator.com"
+}
+
+fn short_day(iso){
+    if iso == nil || iso == "" { return "Today" }
+    let parts = iso.split("T")
+    parts[0]
+}
+
+fn is_saved(id){
+    for sid in saved_ids { if sid == id { return true } }
+    false
+}
+
+fn load_state(){
+    if fs.exists("pulsewire.json") {
+        let raw = fs.read("pulsewire.json").parse_json()
+        if raw != nil {
+            if raw.saved_ids != nil { saved_ids = raw.saved_ids }
+            if raw.saved_stories != nil { saved_stories = raw.saved_stories }
+            if raw.stories != nil && raw.stories.len() > 0 { stories = raw.stories }
+        }
+    }
+    render_all()
+    fetch_topic("Top")
+}
+
+fn save_state(){
+    fs.write("pulsewire.json", {
+        saved_ids: saved_ids,
+        saved_stories: saved_stories,
+        stories: stories
+    }.to_json())
+}
+
+fn fetch_json(url){
+    let p = promise()
+    net.http_request(net.HttpRequest{
+        url: url
+        method: net.HttpMethod.GET
+        headers: {"User-Agent": "PulseWire/0.1 (OctoSense)"}
+    }) do net.HttpEvents{
+        on_response: |res| p.resolve(res)
+        on_error: |_err| p.resolve(nil)
+    }
+    p
+}
+
+fn fetch_url(url, label_tag){
+    if loading { return }
+    loading = true
+    render_all()
+    let res = fetch_json(url).await()
+    loading = false
+    if res != nil && res.status_code == 200 {
+        let d = res.body.to_string().parse_json()
+        if d != nil && d.hits != nil && d.hits.len() > 0 {
+            let next = []
+            for hit in d.hits {
+                if hit.title != nil && hit.title != "" {
+                    let oid = if hit.objectID != nil { "" + hit.objectID } else { "hn-" + next.len() }
+                    let u = if hit.url != nil && hit.url != "" { hit.url } else { "https://news.ycombinator.com/item?id=" + oid }
+                    let pts = if hit.points != nil { round(hit.points) } else { 10 }
+                    let cmts = if hit.num_comments != nil { round(hit.num_comments) } else { 0 }
+                    let auth = if hit.author != nil { hit.author } else { "hn" }
+                    next.push({
+                        id: oid,
+                        title: hit.title,
+                        url: u,
+                        domain: extract_domain(u),
+                        points: pts,
+                        comments: cmts,
+                        author: auth,
+                        tag: label_tag,
+                        created: short_day(hit.created_at)
+                    })
+                }
+            }
+            if next.len() > 0 {
+                stories = next
+                source_badge = "Live · HN Wire"
+                save_state()
+            }
+        }
+    }
+    render_all()
+}
+
+fn fetch_topic(t){
+    topic = t
+    selected_idx = -1
+    if t == "Saved" { render_all() return }
+    if t == "Top" {
+        fetch_url("https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=14", "Top Story")
+    } else {
+        if t == "AI" {
+            fetch_url("https://hn.algolia.com/api/v1/search?query=AI%20LLM&tags=story&hitsPerPage=14", "AI & Models")
+        } else {
+            if t == "Rust" {
+                fetch_url("https://hn.algolia.com/api/v1/search?query=Rust%20systems&tags=story&hitsPerPage=14", "Systems & Rust")
+            } else {
+                fetch_url("https://hn.algolia.com/api/v1/search?query=GPU%20chip%20hardware&tags=story&hitsPerPage=14", "Hardware")
+            }
+        }
+    }
+}
+
+fn run_search(){
+    let q = ui.search_box.text().trim()
+    search_query = q
+    if q == "" { fetch_topic("Top") return }
+    topic = "Search"
+    selected_idx = -1
+    fetch_url("https://hn.algolia.com/api/v1/search?query=" + q.url_encode() + "&tags=story&hitsPerPage=14", "Search")
+}
+
+fn toggle_bookmark(st){
+    if is_saved(st.id) {
+        let next_ids = []
+        for sid in saved_ids { if sid != st.id { next_ids.push(sid) } }
+        saved_ids = next_ids
+        let next_st = []
+        for s in saved_stories { if s.id != st.id { next_st.push(s) } }
+        saved_stories = next_st
+    } else {
+        saved_ids.push(st.id)
+        let next_st = [st]
+        for s in saved_stories { next_st.push(s) }
+        saved_stories = next_st
+    }
+    save_state()
+    render_all()
+}
+
+fn current_list(){
+    if topic == "Saved" { return saved_stories }
+    stories
+}
+
+fn open_story(idx){
+    selected_idx = idx
+    render_all()
+}
+
+fn close_story(){
+    selected_idx = -1
+    render_all()
+}
+
+fn render_all(){
+    ui.header.render()
+    ui.body.render()
+}
+
+start_timeout(0.05, || load_state())
+
+let bg_canvas = #xf5f7fb
+let surface = #xffffff
+let ink = #x0f172a
+let muted = #x64748b
+let border = #xe2e8f0
+let indigo = #x4f46e5
+let sky = #x0ea5e9
+let soft_slate = #xf1f5f9
+let mint_bg = #xdcfce7
+let mint_fg = #x15803d
+
+let LeadHero = RoundedView{
+    width: Fill height: Fit flow: Down padding: 20 spacing: 10
+    show_bg: true
+    draw_bg +: {
+        border_radius: 12.0
+        pixel: fn() {
+            let p = self.pos * self.rect_size
+            let sdf = Sdf2d.viewport(p)
+            sdf.box(0.0, 0.0, self.rect_size.x, self.rect_size.y, 12.0)
+            let t = clamp(self.pos.x * 0.8 + self.pos.y * 0.4, 0.0, 1.0)
+            var col = mix(#x0c1226, #x221b54, t)
+            let sweep = exp(-abs(self.pos.x * 0.65 - self.pos.y * 0.45 - 0.15) * 4.5) * 0.20
+            col = col + vec4(0.32, 0.72, 1.0, 1.0) * sweep
+            col = col + vec4(1.0, 1.0, 1.0, 1.0) * (exp(-p.y * 0.22) * 0.12)
+            sdf.fill(vec4(col.rgb, 1.0))
+            return sdf.result
+        }
+    }
+}
+
+let Card = RoundedView{
+    width: Fill height: Fit flow: Down padding: 15 spacing: 9
+    show_bg: true
+    draw_bg +: {color: surface border_radius: 10.0 border_size: 1.0 border_color: border}
+}
+
+let SourceLink = LinkLabel{
+    width: Fill height: Fit margin: 0 padding: 0 align: Align{x: 0 y: 0.5}
+    label_walk: Walk{width: Fill height: Fit}
+    draw_bg +: {color: #x00000000 color_hover: sky color_focus: sky color_down: sky}
+    draw_text +: {color: sky color_hover: indigo color_focus: indigo color_down: indigo text_style: theme.font_bold{font_size: 12.5}}
+}
+
+SolidView{
+    width: Fill height: Fill flow: Down draw_bg.color: bg_canvas
+
+    header := SolidView{
+        width: Fill height: Fit flow: Down padding: Inset{left: 16 right: 16 top: 14 bottom: 12} spacing: 10
+        draw_bg.color: surface
+        on_render: || {
+            View{
+                width: Fill height: 32 flow: Right spacing: 8 align: Align{y: 0.5}
+                RoundedView{
+                    width: 28 height: 28 align: Align{x: 0.5 y: 0.5}
+                    show_bg: true draw_bg +: {color: ink border_radius: 7.0}
+                    Label{padding: 0 text: "⚡" draw_text.color: #x38bdf8 draw_text.text_style: theme.font_bold{font_size: 14}}
+                }
+                Label{width: Fit padding: 0 text: "PulseWire" draw_text.color: ink draw_text.text_style: theme.font_bold{font_size: 19}}
+                RoundedView{
+                    width: Fit height: 24 padding: Inset{left: 9 right: 9} align: Align{y: 0.5}
+                    show_bg: true draw_bg +: {color: mint_bg border_radius: 6.5}
+                    Label{padding: 0 text: "● " + source_badge draw_text.color: mint_fg draw_text.text_style: theme.font_bold{font_size: 10.5}}
+                }
+                View{width: Fill height: 1}
+                ButtonFlat{
+                    height: 30 padding: Inset{left: 10 right: 10}
+                    text: if loading { "…" } else { "↻" }
+                    on_click: || fetch_topic(if topic == "Saved" || topic == "Search" { "Top" } else { topic })
+                    draw_bg +: {color: soft_slate color_hover: #xe2e8f0 border_radius: 7.5 border_size: 1.0 border_color: border}
+                    draw_text +: {color: ink text_style: theme.font_bold{font_size: 14}}
+                }
+            }
+
+            // Instant Search Bar
+            View{
+                width: Fill height: 36 flow: Right spacing: 8 align: Align{y: 0.5}
+                search_box := TextInput{
+                    width: Fill height: 34 empty_text: "Search tech, AI, Rust, silicon..."
+                    on_return: |_t| run_search()
+                    draw_bg +: {color: soft_slate color_hover: soft_slate color_focus: surface color_empty: soft_slate border_radius: 8.5 border_size: 1.0 border_color: border border_color_focus: sky}
+                    draw_text +: {color: ink color_hover: ink color_focus: ink color_empty: muted text_style.font_size: 12.5}
+                }
+                ButtonFlat{
+                    height: 34 padding: Inset{left: 12 right: 12} text: "Search" on_click: || run_search()
+                    draw_bg +: {color: ink color_hover: #x1e293b border_radius: 8.5 border_size: 0.0}
+                    draw_text +: {color: #xffffff text_style: theme.font_bold{font_size: 12}}
+                }
+            }
+
+            // Topic Filter Pills
+            ScrollXView{
+                width: Fill height: 32 flow: Right spacing: 6 align: Align{y: 0.5}
+                for ch in ["Top", "AI", "Rust", "Hardware", "Saved"] {
+                    let ch_name = ch
+                    let lbl = if ch_name == "Saved" { "Saved (" + saved_stories.len() + ")" } else { ch_name }
+                    if topic == ch_name {
+                        ButtonFlat{
+                            height: 28 padding: Inset{left: 12 right: 12} text: lbl on_click: || fetch_topic(ch_name)
+                            draw_bg +: {color: ink border_radius: 7.5 border_size: 0.0}
+                            draw_text +: {color: #xffffff text_style: theme.font_bold{font_size: 11.5}}
+                        }
+                    } else {
+                        ButtonFlat{
+                            height: 28 padding: Inset{left: 12 right: 12} text: lbl on_click: || fetch_topic(ch_name)
+                            draw_bg +: {color: soft_slate color_hover: #xe2e8f0 border_radius: 7.5 border_size: 1.0 border_color: border}
+                            draw_text +: {color: muted color_hover: ink text_style: theme.font_bold{font_size: 11.5}}
+                        }
+                    }
+                }
+            }
+        }
+    }
+    SolidView{width: Fill height: 1 draw_bg.color: border}
+
+    body := ScrollYView{
+        width: Fill height: Fill flow: Down padding: 16 spacing: 12
+        on_render: || {
+            let list = current_list()
+
+            if selected_idx >= 0 && selected_idx < list.len() {
+                let st = list[selected_idx]
+                let hn_link = "https://news.ycombinator.com/item?id=" + st.id
+                ButtonFlat{
+                    width: Fit height: 30 padding: Inset{left: 12 right: 12}
+                    text: "← Back to Wire" on_click: || close_story()
+                    draw_bg +: {color: surface color_hover: soft_slate border_radius: 7.5 border_size: 1.0 border_color: border}
+                    draw_text +: {color: ink text_style: theme.font_bold{font_size: 12}}
+                }
+                RoundedView{
+                    width: Fill height: Fit flow: Down padding: 18 spacing: 11
+                    show_bg: true draw_bg +: {color: surface border_radius: 10.0 border_size: 1.0 border_color: border}
+                    View{
+                        width: Fill height: Fit flow: Right spacing: 8 align: Align{y: 0.5}
+                        RoundedView{
+                            width: Fit height: 22 padding: Inset{left: 9 right: 9} align: Align{y: 0.5}
+                            show_bg: true draw_bg +: {color: #xe0e7ff border_radius: 5.5}
+                            Label{padding: 0 text: st.tag + " · BRIEFING" draw_text.color: indigo draw_text.text_style: theme.font_bold{font_size: 10.5}}
+                        }
+                        Label{width: Fill padding: 0 text: st.created draw_text.color: muted draw_text.text_style.font_size: 11.5}
+                    }
+                    Label{width: Fill padding: 0 text: st.title draw_text.color: ink draw_text.text_style: theme.font_bold{font_size: 19}}
+                    Label{width: Fill padding: 0 text: st.domain + "  ·  " + st.points + " pts  ·  " + st.comments + " comments" draw_text.color: muted draw_text.text_style.font_size: 12}
+                    SolidView{width: Fill height: 1 draw_bg.color: border}
+                    Label{padding: 0 text: "SIGNAL OVERVIEW" draw_text.color: muted draw_text.text_style: theme.font_bold{font_size: 11}}
+                    Label{
+                        width: Fill padding: 0
+                        text: "Trending on the live Hacker News engineering wire from " + st.domain + " with " + st.points + " upvotes and " + st.comments + " replies."
+                        draw_text.color: ink draw_text.text_style.font_size: 13
+                    }
+                    RoundedView{
+                        width: Fill height: Fit flow: Down padding: 12 spacing: 6
+                        show_bg: true draw_bg +: {color: bg_canvas border_radius: 8.0 border_size: 1.0 border_color: border}
+                        Label{padding: 0 text: "KEY METRICS" draw_text.color: muted draw_text.text_style: theme.font_bold{font_size: 10.5}}
+                        Label{width: Fill padding: 0 text: "• Upvotes: " + st.points + " points on Hacker News" draw_text.color: ink draw_text.text_style.font_size: 12.5}
+                        Label{width: Fill padding: 0 text: "• Discussion: " + st.comments + " engineering comments" draw_text.color: ink draw_text.text_style.font_size: 12.5}
+                        Label{width: Fill padding: 0 text: "• Domain: " + st.domain + " (submitted by " + st.author + ")" draw_text.color: ink draw_text.text_style.font_size: 12.5}
+                    }
+                    RoundedView{
+                        width: Fill height: Fit flow: Down padding: 12 spacing: 8
+                        show_bg: true draw_bg +: {color: #xeef2ff border_radius: 8.0 border_size: 1.0 border_color: #xc7d2fe}
+                        Label{padding: 0 text: "SOURCE LINKS" draw_text.color: indigo draw_text.text_style: theme.font_bold{font_size: 10.5}}
+                        SourceLink{
+                            text: "Open article · " + st.domain + " ↗"
+                            url: st.url
+                        }
+                        SourceLink{
+                            text: "HN discussion · " + st.comments + " comments ↗"
+                            url: hn_link
+                        }
+                    }
+                    ButtonFlat{
+                        width: Fill height: 38
+                        text: if is_saved(st.id) { "★ Saved in Reading List" } else { "☆ Save to Reading List" }
+                        on_click: || toggle_bookmark(st)
+                        draw_bg +: {color: if is_saved(st.id) { #xfef3c7 } else { ink } color_hover: #x1e293b border_radius: 9.0 border_size: 0.0}
+                        draw_text +: {color: if is_saved(st.id) { #x92400e } else { #xffffff } text_style: theme.font_bold{font_size: 13}}
+                    }
+                }
+            }
+
+            if selected_idx < 0 || selected_idx >= list.len() {
+                if list.len() == 0 {
+                    Card{
+                        Label{padding: 0 text: if topic == "Saved" { "No saved stories yet." } else { "No matching stories found." } draw_text.color: ink draw_text.text_style: theme.font_bold{font_size: 15}}
+                        Label{width: Fill padding: 0 text: "Tap ☆ on any headline to keep it in your local reading list." draw_text.color: muted draw_text.text_style.font_size: 12.5}
+                    }
+                }
+
+                if list.len() > 0 {
+                    let lead = list[0]
+                    LeadHero{
+                        View{
+                            width: Fill height: Fit flow: Right spacing: 8 align: Align{y: 0.5}
+                            RoundedView{
+                                width: Fit height: 22 padding: Inset{left: 9 right: 9} align: Align{y: 0.5}
+                                show_bg: true draw_bg +: {color: #x1d4ed8 border_radius: 5.5}
+                                Label{padding: 0 text: lead.tag + " · " + lead.points + " pts" draw_text.color: #xe0f2fe draw_text.text_style: theme.font_bold{font_size: 10.5}}
+                            }
+                            Label{width: Fill padding: 0 text: lead.domain draw_text.color: #x94a3b8 draw_text.text_style.font_size: 11.5}
+                        }
+                        Label{width: Fill padding: 0 text: lead.title draw_text.color: #xffffff draw_text.text_style: theme.font_bold{font_size: 20}}
+                        Label{padding: 0 text: "by " + lead.author + " · " + lead.comments + " comments · " + lead.created draw_text.color: #x94a3b8 draw_text.text_style.font_size: 12}
+                        View{
+                            width: Fill height: Fit flow: Right spacing: 8 padding: Inset{top: 4}
+                            ButtonFlat{
+                                height: 34 padding: Inset{left: 16 right: 16} text: "Read Brief →" on_click: || open_story(0)
+                                draw_bg +: {color: #xffffff color_hover: #xe2e8f0 border_radius: 8.5 border_size: 0.0}
+                                draw_text +: {color: ink color_hover: ink text_style: theme.font_bold{font_size: 12.5}}
+                            }
+                            ButtonFlat{
+                                height: 34 padding: Inset{left: 12 right: 12}
+                                text: if is_saved(lead.id) { "★ Saved" } else { "☆ Save" }
+                                on_click: || toggle_bookmark(lead)
+                                draw_bg +: {color: #x232a4f color_hover: #x313a6b border_radius: 8.5 border_size: 1.0 border_color: #x46528a}
+                                draw_text +: {color: #xffffff text_style: theme.font_bold{font_size: 12}}
+                            }
+                        }
+                    }
+                }
+
+                for i in list.len() {
+                    if i > 0 && i < 12 {
+                        let st = list[i]
+                        RoundedView{
+                            width: Fill height: Fit flow: Right padding: 12 spacing: 11 align: Align{y: 0.5}
+                            show_bg: true draw_bg +: {color: surface border_radius: 9.0 border_size: 1.0 border_color: border}
+                            RoundedView{
+                                width: 44 height: 38 align: Align{x: 0.5 y: 0.5}
+                                show_bg: true draw_bg +: {color: #xeef2ff border_radius: 7.5}
+                                Label{padding: 0 text: "" + st.points draw_text.color: indigo draw_text.text_style: theme.font_bold{font_size: 13}}
+                            }
+                            GestureView{
+                                width: Fill height: Fit on_tap: |x, y| open_story(i)
+                                View{
+                                    width: Fill height: Fit flow: Down spacing: 3
+                                    Label{width: Fill padding: 0 text: st.title draw_text.color: ink draw_text.text_style: theme.font_bold{font_size: 13.5}}
+                                    Label{width: Fill padding: 0 text: st.domain + " · " + st.comments + " comments" draw_text.color: muted draw_text.text_style.font_size: 11.5}
+                                }
+                            }
+                            ButtonFlat{
+                                width: 32 height: 32 padding: 0
+                                text: if is_saved(st.id) { "★" } else { "☆" }
+                                on_click: || toggle_bookmark(st)
+                                draw_bg +: {color: if is_saved(st.id) { #xfef3c7 } else { soft_slate } border_radius: 7.0 border_size: 0.0}
+                                draw_text +: {color: if is_saved(st.id) { #xd97706 } else { muted } text_style: theme.font_bold{font_size: 14}}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

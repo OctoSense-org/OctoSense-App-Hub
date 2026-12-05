@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "subtitle": "Hydration orb, guided 4-7-8 breathing, habits, and calm journal",
+  "description": "A serene, privacy-first daily wellness sanctuary for OctoSense. Track daily hydration with an interactive liquid-glass water orb and one-tap drink cards, practice guided 4-7-8 or box breathing with a live phase pacer, maintain daily wellness habits, and record quick mood reflections. AuraFlow runs 100% offline with zero network calls and keeps all wellness data strictly in local device storage.",
+  "category": "health",
+  "keywords": [
+    "wellness",
+    "hydration",
+    "breathing",
+    "mindfulness",
+    "habits",
+    "health"
+  ],
+  "screenshots": [
+    "screenshots/01-today.png",
+    "screenshots/02-breathe.png"
+  ],
+  "icon": "assets/icon.svg",
+  "platforms": [
+    "macos"
+  ],
+  "publisher": {
+    "name": "ymote",
+    "support": "https://github.com/ymote/octosense-auraflow/issues",
+    "privacy_policy_url": "https://github.com/ymote/octosense-auraflow/blob/main/PRIVACY.md"
+  },
+  "release_notes": "0.1.0: Initial release with interactive GPU hydration orb, guided 4-7-8 and box breathing pacer, daily habits, and private local journal.",
+  "age_rating": "all",
+  "license": "Apache-2.0"
+}

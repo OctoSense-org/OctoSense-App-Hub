@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "subtitle": "Live atmospheric weather, hourly curve, 7-day forecast, and city search",
+  "description": "Experience calm, scannable live weather powered by Open-Meteo. SkyPulse pairs a living sky-atmosphere GPU header with real-time temperature, feels-like, hourly conditions, a 7-day temperature range forecast, and UV, wind, humidity, and pressure tiles. Switch effortlessly between world cities or search and save new locations via geocoding-api.open-meteo.com with automatic offline fallback caching.",
+  "category": "weather",
+  "keywords": [
+    "weather",
+    "forecast",
+    "open-meteo",
+    "climate",
+    "hourly",
+    "uv-index"
+  ],
+  "screenshots": [
+    "screenshots/01-forecast.png",
+    "screenshots/02-cities.png"
+  ],
+  "icon": "assets/icon.svg",
+  "platforms": [
+    "macos"
+  ],
+  "publisher": {
+    "name": "ymote",
+    "support": "https://github.com/ymote/octosense-skypulse/issues",
+    "privacy_policy_url": "https://github.com/ymote/octosense-skypulse/blob/main/PRIVACY.md"
+  },
+  "release_notes": "0.1.0: Initial release featuring live Open-Meteo current conditions, hourly and 7-day forecasts, UV/wind/humidity/pressure cards, and saved city search.",
+  "age_rating": "all",
+  "license": "Apache-2.0"
+}

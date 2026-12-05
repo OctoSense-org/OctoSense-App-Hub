@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "subtitle": "Curated Paris neighborhoods, golden-hour walks, dining, and phrases",
+  "description": "Explore Paris like a local with an editorial guide built for calm discovery. Paris Lumiere features curated gems across Le Marais, Saint-Germain, Montmartre, Canal Saint-Martin, and the Latin Quarter, live Paris weather from api.open-meteo.com, checkable golden-hour walking itineraries, essential French café phrases with phonetic guides, and persistent local bookmarks.",
+  "category": "travel",
+  "keywords": [
+    "paris",
+    "travel-guide",
+    "france",
+    "walking-tour",
+    "cafes",
+    "museums"
+  ],
+  "screenshots": [
+    "screenshots/01-explore.png",
+    "screenshots/02-walks.png"
+  ],
+  "icon": "assets/icon.svg",
+  "platforms": [
+    "macos"
+  ],
+  "publisher": {
+    "name": "ymote",
+    "support": "https://github.com/ymote/octosense-parislumiere/issues",
+    "privacy_policy_url": "https://github.com/ymote/octosense-parislumiere/blob/main/PRIVACY.md"
+  },
+  "release_notes": "0.1.0: Initial release featuring curated Paris districts, live Paris weather badge, checkable walking tours, French café phrasebook, and local saved spots.",
+  "age_rating": "all",
+  "license": "Apache-2.0"
+}
