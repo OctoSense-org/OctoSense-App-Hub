@@ -33,7 +33,11 @@ pub fn apply(splash: &SplashRef, cx: &mut Cx, settings: &IsolateSettings) -> App
     // A policy still marks an app isolate and protects private host APIs.
     // The current runtime treats destinations as declarations, not a gate.
     splash.set_policy(cx, Some(settings.hosts.clone()), Some(settings.instruction_budget));
-    splash.set_memory_bytes(cx, Some(settings.memory_bytes as usize));
+    // The heap ceiling is not applied on this Makepad line yet. A retained
+    // cap there charges the host's widget library and each theme
+    // registration to the app, and refuses a native string built outside a
+    // bounded evaluation, so an appearance change stops the app at any size.
+    let _ = settings.memory_bytes;
     if let Some(mut inner) = splash.borrow_mut() {
         inner.set_allow_net(settings.allow_net);
     }
