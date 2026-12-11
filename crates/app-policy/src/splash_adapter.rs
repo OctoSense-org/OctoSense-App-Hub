@@ -14,15 +14,17 @@ pub struct Applied {
     pub hosts: usize,
     pub storage_quota: u64,
     pub instruction_budget: u64,
+    /// The heap ceiling set on the isolate; 0 while none is applied.
     pub memory_bytes: u64,
 }
 
 /// Seat `settings` on `splash` before its body is evaluated.
 ///
 /// Order matters: the jail and the quota are set before anything the app runs
-/// can write; the policy (capabilities, hosts, budget) and the heap ceiling
-/// come next; the isolate's own network module is granted last, so a failure
-/// earlier leaves an isolate with less reach rather than more.
+/// can write; the policy (capabilities, hosts, budget) comes next; the
+/// isolate's own network module is granted last, so a failure earlier leaves
+/// an isolate with less reach rather than more. No heap ceiling is set yet
+/// (see below), and [`Applied::memory_bytes`] says so.
 pub fn apply(splash: &SplashRef, cx: &mut Cx, settings: &IsolateSettings) -> Applied {
     // Isolation and quota apply whether or not usage was declared.
     let storage_quota = settings.granted_storage_quota();
@@ -37,7 +39,7 @@ pub fn apply(splash: &SplashRef, cx: &mut Cx, settings: &IsolateSettings) -> App
     // cap there charges the host's widget library and each theme
     // registration to the app, and refuses a native string built outside a
     // bounded evaluation, so an appearance change stops the app at any size.
-    let _ = settings.memory_bytes;
+    // `settings.memory_bytes` is therefore unused here and reported as 0.
     if let Some(mut inner) = splash.borrow_mut() {
         inner.set_allow_net(settings.allow_net);
     }
@@ -46,6 +48,6 @@ pub fn apply(splash: &SplashRef, cx: &mut Cx, settings: &IsolateSettings) -> App
         hosts: settings.hosts.len(),
         storage_quota,
         instruction_budget: settings.instruction_budget,
-        memory_bytes: settings.memory_bytes,
+        memory_bytes: 0,
     }
 }
