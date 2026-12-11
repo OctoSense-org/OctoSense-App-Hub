@@ -1145,7 +1145,7 @@ mod tests {
         cx.net = Arc::new(NetworkRuntime::with_backend(network.clone()));
         cx.with_vm(makepad_widgets::script_mod);
         let vm_id = cx.alloc_splash_vm_with_network(false);
-        let root = cx.with_script_vm_id_trusted(vm_id, |vm| {
+        let root = cx.with_script_vm_id(vm_id, |vm| {
             crate::APP_HUB_MODULE.register(vm);
             let value = script_eval!(vm,{use mod.widgets.* AppHubView{}});
             let root = WidgetRef::script_from_value(vm, value);
@@ -1283,7 +1283,7 @@ mod tests {
         let mut cx = Cx::new(Box::new(|_, _| {}));
         cx.with_vm(makepad_widgets::script_mod);
         let vm_id = cx.alloc_splash_vm_with_network(false);
-        let root = cx.with_script_vm_id_trusted(vm_id, |vm| {
+        let root = cx.with_script_vm_id(vm_id, |vm| {
             crate::APP_HUB_MODULE.register(vm);
             let value = script_eval!(vm, {use mod.widgets.* AppHubView{}});
             let root = WidgetRef::script_from_value(vm, value);

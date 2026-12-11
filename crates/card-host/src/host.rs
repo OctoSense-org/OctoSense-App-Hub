@@ -24,7 +24,8 @@ script_mod! {
                 body +: {
                     padding: 0 margin: 0 spacing: 0 flow: Overlay
                     card := Splash { width: Fill height: Fill }
-                    sheet := Splash { visible: false width: Fill height: Fill }
+                    // Starts hidden from Rust: upstream's Splash takes only its walk from the DSL.
+                    sheet := Splash { width: Fill height: Fill }
                 }
             }
         }
@@ -444,6 +445,9 @@ impl AppMain for App {
             // Capture trusted surfaces before evaluating any bundle widgets.
             self.card_surface = self.ui.splash(cx, ids!(card));
             self.host_sheet = self.ui.splash(cx, ids!(sheet));
+            if let Some(mut sheet) = self.host_sheet.borrow_mut() {
+                sheet.view.visible = false;
+            }
             self.mounted = true;
             register_card_vocabulary();
             self.mount(cx);

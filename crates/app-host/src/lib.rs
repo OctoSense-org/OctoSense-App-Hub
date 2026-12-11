@@ -116,7 +116,7 @@ impl AppHostView {
         // module that needs the network declares `net` and does it from
         // Rust (the calendar's sync thread, mail's loopback controller).
         let vm_id = cx.alloc_splash_vm_with_network(false);
-        let parts: InstanceParts = cx.with_script_vm_id_trusted(vm_id, |vm| {
+        let parts: InstanceParts = cx.with_script_vm_id(vm_id, |vm| {
             module.register(vm);
             module.create(vm, open, handles)
         });
@@ -148,7 +148,7 @@ impl AppHostView {
         self.draw_bg.redraw(cx);
         let vm_id = instance.vm_id;
         if let Some(shutdown) = instance.shutdown.take() {
-            cx.with_script_vm_id_trusted(vm_id, |vm| shutdown(vm));
+            cx.with_script_vm_id(vm_id, |vm| shutdown(vm));
         }
         log!("app-host: {} closed", instance.module.id());
     }
@@ -185,7 +185,7 @@ impl Widget for AppHostView {
             // The instance's own theme decides the ground under a root that
             // paints only its own chrome.
             if let Some(color) = cx
-                .with_script_vm_id_trusted(instance.vm_id, |vm| script_eval!(vm, { mod.theme.color_bg_app }))
+                .with_script_vm_id(instance.vm_id, |vm| script_eval!(vm, { mod.theme.color_bg_app }))
                 .as_color()
             {
                 self.draw_bg.color = Vec4f::from_u32(color);

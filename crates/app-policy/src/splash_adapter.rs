@@ -14,6 +14,7 @@ pub struct Applied {
     pub hosts: usize,
     pub storage_quota: u64,
     pub instruction_budget: u64,
+    /// The heap ceiling set on the isolate.
     pub memory_bytes: u64,
 }
 
@@ -32,8 +33,11 @@ pub fn apply(splash: &SplashRef, cx: &mut Cx, settings: &IsolateSettings) -> App
     splash.set_host_prompts(cx, settings.host_prompts);
     // A policy still marks an app isolate and protects private host APIs.
     // The current runtime treats destinations as declarations, not a gate.
-    // jit3: SplashRef::set_policy / set_memory_bytes are fork-only (per-app policy): not applied in the spike
-    let _ = (settings.hosts.clone(), settings.instruction_budget, settings.memory_bytes);
+    splash.set_policy(cx, Some(settings.hosts.clone()), Some(settings.instruction_budget));
+    // The ceiling is the app's own allowance. The runtime leaves the host's
+    // widget library and each theme registration out of it, and stops an app
+    // that is too far over it for the library to be registered again.
+    splash.set_memory_bytes(cx, Some(settings.memory_bytes as usize));
     if let Some(mut inner) = splash.borrow_mut() {
         inner.set_allow_net(settings.allow_net);
     }
